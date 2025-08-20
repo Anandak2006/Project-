@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { text-align:center; font-family:Arial; margin-top:50px; }
+  #timer { font-size:40px; color:darkblue; margin-top:20px; }
+  input, button { padding:8px; font-size:16px; }
+</style>
+</head>
+<body>
+
+<h2>Countdown Timer</h2>
+<input type="number" id="timeInput" placeholder="Enter seconds">
+<button onclick="startTimer()">Start</button>
+
+<div id="timer"></div>
+
+<script>
+let countdown;
+
+function startTimer() {
+  clearInterval(countdown); 
+  let time = parseInt(document.getElementById("timeInput").value);
+
+  if (isNaN(time) || time <= 0) {
+    alert("Please enter a valid number!");
+    return;
+  }
+
+  document.getElementById("timer").textContent = time;
+
+  countdown = setInterval(() => {
+    time--;
+    document.getElementById("timer").textContent = time;
+    if (time <= 0) {
+      clearInterval(countdown);
+      alert("Time's up!");
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
